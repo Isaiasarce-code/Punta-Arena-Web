@@ -362,7 +362,7 @@
       '<div class="compra-fila"><div class="qty-grande"><button type="button" id="menosQty" aria-label="Restar">−</button><span id="qtyValor">1</span><button type="button" id="masQty" aria-label="Sumar">+</button></div>' +
       '<button type="button" class="btn btn-primario" id="btnAgregar">Agregar al carrito</button>' +
       '<button type="button" class="btn btn-wa" id="btnComprarWa">Pedir por WhatsApp</button></div>' +
-      '<div class="confianza"><div><b>Hecho en casa</b>Lotes pequeños y fruta seleccionada</div><div><b>Pedidos por WhatsApp</b>Te confirmamos disponibilidad y entrega</div><div><b>Envío gratis</b>En ' + esc(CONFIG.ciudad || 'Querétaro') + ' desde ' + fmt(CONFIG.envioGratisDesde || 1250) + '</div></div></div>';
+      '<div class="confianza"><div><b>Hecho en casa</b>Lotes pequeños y fruta seleccionada</div><div><b>Pedidos por WhatsApp</b>Te confirmamos disponibilidad y entrega</div><div><b>Envío gratis</b>En ' + esc(CONFIG.ciudad || 'Querétaro') + ' desde ' + fmt(CONFIG.envioGratisDesde || 1000) + '</div></div></div>';
 
     var presCont = $('#presentaciones');
     function pintarPres() {
@@ -489,7 +489,7 @@
 
   async function init() {
     cargarCarrito();
-    try { await cargarConfig(); } catch (e) { CONFIG = { marca: 'Punta Arena', ciudad: 'Querétaro', categorias: [], envioGratisDesde: 1250 }; }
+    try { await cargarConfig(); } catch (e) { CONFIG = { marca: 'Punta Arena', ciudad: 'Querétaro', categorias: [], envioGratisDesde: 1000 }; }
     await cargarBebidas();
     try { await cargarCatalogo(); } catch (e) { PRODUCTOS = []; }
     initComun();
