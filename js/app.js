@@ -6,14 +6,9 @@
   var PRODUCTOS = [];
   var POR_GRUPO = new Map();
   var CARRITO = [];
+  var BEBIDAS = { refrescantes: [], relajantes: [], combos: [] };
   var CLAVE_CARRITO = 'puntaArenaCarrito_v1';
   var ULTIMA_FUENTE = '';
-
-  var BEBIDAS_PLACEHOLDER = [
-    { emoji: '🍹', nombre: 'Mocktails de autor', texto: 'Coctelería sin alcohol con frutas de temporada y toques cítricos. Próximamente en Punta Arena.', mensaje: 'Hola Punta Arena 👋 Quiero información sobre los mocktails (bebidas sin alcohol).' },
-    { emoji: '🍋', nombre: 'Aguas frescas artesanales', texto: 'Combinaciones frescas de fruta natural, hierbas y cítricos. Muy pronto.', mensaje: 'Hola Punta Arena 👋 Quiero información sobre las aguas frescas artesanales.' },
-    { emoji: '🧊', nombre: 'Tés fríos con fruta deshidratada', texto: 'Infusiones heladas con rodajas de fruta deshidratada. Muy pronto.', mensaje: 'Hola Punta Arena 👋 Quiero información sobre los tés fríos con fruta deshidratada.' }
-  ];
 
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
   function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
@@ -110,6 +105,14 @@
     CONFIG = await r.json();
   }
 
+  async function cargarBebidas() {
+    try {
+      var r = await fetch('data/bebidas.json', { cache: 'no-store' });
+      var datos = await r.json();
+      if (datos && Array.isArray(datos.refrescantes)) BEBIDAS = datos;
+    } catch (e) { /* sin bebidas cargadas */ }
+  }
+
   async function cargarCatalogo() {
     var rows = [];
     // 1) Hoja de Google en vivo (precios siempre iguales al POS)
@@ -180,8 +183,8 @@
     var btn = $('#btnPedir'); if (btn) { btn.disabled = !CARRITO.length; btn.textContent = CARRITO.length ? 'Pedir por WhatsApp · ' + fmt(total) : 'Pedir por WhatsApp'; }
     var envio = $('#cartEnvio');
     if (envio) {
-      if (CONFIG && CONFIG.envioGratisDesde && total >= CONFIG.envioGratisDesde) envio.innerHTML = '🎉 ¡Tu pedido tiene <strong>envío gratis</strong> en CDMX!';
-      else if (CONFIG && CONFIG.envioGratisDesde) envio.textContent = (CONFIG.envioTexto || 'Envío gratis en CDMX') + '. Te faltan ' + fmt(CONFIG.envioGratisDesde - total) + ' para envío gratis.';
+      if (CONFIG && CONFIG.envioGratisDesde && total >= CONFIG.envioGratisDesde) envio.innerHTML = '🎉 ¡Tu pedido tiene <strong>envío gratis</strong> en ' + esc(CONFIG.ciudad || 'Querétaro') + '!';
+      else if (CONFIG && CONFIG.envioGratisDesde) envio.textContent = (CONFIG.envioTexto || 'Envío gratis en Querétaro') + '. Te faltan ' + fmt(CONFIG.envioGratisDesde - total) + ' para envío gratis.';
       else envio.textContent = CONFIG && CONFIG.envioTexto || '';
     }
   }
@@ -195,7 +198,7 @@
     });
     var total = totalCarrito();
     lineas.push('', 'Total: ' + fmt(total));
-    if (CONFIG && CONFIG.envioGratisDesde && total >= CONFIG.envioGratisDesde) lineas.push('Envío: gratis en CDMX 🎉');
+    if (CONFIG && CONFIG.envioGratisDesde && total >= CONFIG.envioGratisDesde) lineas.push('Envío: gratis en ' + (CONFIG.ciudad || 'Querétaro') + ' 🎉');
     var nombre = ($('#clienteNombre') || {}).value || '';
     var tel = ($('#clienteTelefono') || {}).value || '';
     var entrega = ($('#tipoEntrega') || {}).value || '';
@@ -245,9 +248,26 @@
   }
 
   function tarjetaBebida(b) {
-    return '<article class="bebida-card"><span class="emoji">' + b.emoji + '</span><span class="badge badge-arena" style="position:static;align-self:flex-start">Muy pronto</span>' +
-      '<h3>' + esc(b.nombre) + '</h3><p>' + esc(b.texto) + '</p>' +
-      '<button type="button" class="btn btn-blanco btn-chico" data-aviso-bebida="' + esc(b.mensaje) + '">Avísame cuando esté</button></article>';
+    var mensaje = 'Hola Punta Arena 👋 Quiero que me avisen cuando estén disponibles las bebidas sin alcohol (me interesa: ' + b.nombre + ').';
+    return '<article class="bebida-card" style="--bebida-color:' + esc(b.color || '#1f8ba3') + '">' +
+      '<div class="bebida-emoji">' + b.emoji + '</div>' +
+      '<span class="badge badge-arena" style="position:static;align-self:flex-start">Muy pronto</span>' +
+      '<h3>' + esc(b.nombre) + '</h3><p>' + esc(b.descripcion) + '</p>' +
+      (b.ingredientes ? '<p class="ingredientes"><strong>Ingredientes:</strong> ' + esc(b.ingredientes) + '</p>' : '') +
+      '<button type="button" class="btn btn-primario btn-chico" data-aviso-bebida="' + esc(mensaje) + '">Avísame cuando esté</button></article>';
+  }
+
+  function renderBebidas(selector, conNotas) {
+    var cont = $(selector); if (!cont) return;
+    var bebidas = (BEBIDAS && BEBIDAS.refrescantes) || [];
+    var html = bebidas.map(tarjetaBebida).join('');
+    if (conNotas && BEBIDAS && (BEBIDAS.relajantes || []).length) {
+      html += '<div class="bebidas-nota"><strong>También muy pronto · Relajantes (infusiones y tisanas):</strong> ' + BEBIDAS.relajantes.map(esc).join(' · ') + '</div>';
+    }
+    if (conNotas && BEBIDAS && (BEBIDAS.combos || []).length) {
+      html += '<div class="bebidas-nota"><strong>Próximamente, combos con bebidas:</strong> ' + BEBIDAS.combos.map(function (c) { return '<span class="combo-chip">' + esc(c) + '</span>'; }).join('') + '</div>';
+    }
+    cont.innerHTML = html || '<div class="cargando">Muy pronto tendremos bebidas de autor sin alcohol.</div>';
   }
 
   function pintarLista(selector, lista) {
@@ -261,7 +281,7 @@
     pintarLista('#productosDestacados', destacados.slice(0, 10));
     pintarLista('#productosFrutas', PRODUCTOS.filter(function (p) { return p.categoria === 'Frutas deshidratadas'; }).slice(0, 10));
     pintarLista('#productosCarne', PRODUCTOS.filter(function (p) { return p.categoria === 'Carne seca'; }).slice(0, 4));
-    var beb = $('#bebidasPlaceholders'); if (beb) beb.innerHTML = BEBIDAS_PLACEHOLDER.map(tarjetaBebida).join('');
+    renderBebidas('#bebidasPlaceholders', true);
     var total = $('#totalProductos'); if (total) total.textContent = PRODUCTOS.length + ' productos';
     // Enlace de colecciones a la tienda
     $$('[data-cat-link]').forEach(function (a) { a.setAttribute('href', 'tienda.html?cat=' + encodeURIComponent(a.getAttribute('data-cat-link'))); });
@@ -289,8 +309,8 @@
       var grid = $('#gridTienda'); var cont = $('#conteoResultados');
       var esBebidas = estado.cat === 'Bebidas sin alcohol';
       if (!lista.length && esBebidas && !q) {
-        grid.innerHTML = BEBIDAS_PLACEHOLDER.map(tarjetaBebida).join('');
-        cont.textContent = 'Bebidas sin alcohol · próximamente';
+        renderBebidas('#gridTienda', true);
+        cont.textContent = 'Bebidas de autor sin alcohol · muy pronto (' + ((BEBIDAS.refrescantes || []).length) + ' sabores)';
       } else if (!lista.length) {
         grid.innerHTML = '<div class="sin-resultados" style="grid-column:1/-1"><h3>No encontramos productos</h3><p>Prueba con otra palabra o revisa todas las categorías.</p><button type="button" class="btn btn-primario btn-chico" id="limpiarFiltros">Ver todo</button></div>';
         cont.textContent = '0 productos';
@@ -342,7 +362,7 @@
       '<div class="compra-fila"><div class="qty-grande"><button type="button" id="menosQty" aria-label="Restar">−</button><span id="qtyValor">1</span><button type="button" id="masQty" aria-label="Sumar">+</button></div>' +
       '<button type="button" class="btn btn-primario" id="btnAgregar">Agregar al carrito</button>' +
       '<button type="button" class="btn btn-wa" id="btnComprarWa">Pedir por WhatsApp</button></div>' +
-      '<div class="confianza"><div><b>Hecho en casa</b>Lotes pequeños y fruta seleccionada</div><div><b>Pedidos por WhatsApp</b>Te confirmamos disponibilidad y entrega</div><div><b>Envío gratis</b>En CDMX desde ' + fmt(CONFIG.envioGratisDesde || 1250) + '</div></div></div>';
+      '<div class="confianza"><div><b>Hecho en casa</b>Lotes pequeños y fruta seleccionada</div><div><b>Pedidos por WhatsApp</b>Te confirmamos disponibilidad y entrega</div><div><b>Envío gratis</b>En ' + esc(CONFIG.ciudad || 'Querétaro') + ' desde ' + fmt(CONFIG.envioGratisDesde || 1250) + '</div></div></div>';
 
     var presCont = $('#presentaciones');
     function pintarPres() {
@@ -396,7 +416,11 @@
     });
     $$('[data-config-href]').forEach(function (e) {
       var k = e.getAttribute('data-config-href');
-      if (CONFIG && CONFIG[k]) e.setAttribute('href', CONFIG[k]);
+      if (CONFIG && CONFIG[k]) { e.setAttribute('href', CONFIG[k]); if (k === 'mapsUrl') { e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener'); } }
+    });
+    $$('[data-config-src]').forEach(function (e) {
+      var k = e.getAttribute('data-config-src');
+      if (CONFIG && CONFIG[k]) e.setAttribute('src', CONFIG[k]);
     });
     var anuncio = $('#textoEnvio'); if (anuncio && CONFIG.envioTexto) anuncio.innerHTML = CONFIG.envioTexto.replace(/\$[\d,\.]+/, '<strong>' + (CONFIG.envioTexto.match(/\$[\d,\.]+/) || [''])[0] + '</strong>');
     // Menú móvil
@@ -465,7 +489,8 @@
 
   async function init() {
     cargarCarrito();
-    try { await cargarConfig(); } catch (e) { CONFIG = { marca: 'Punta Arena', categorias: [], envioGratisDesde: 1250 }; }
+    try { await cargarConfig(); } catch (e) { CONFIG = { marca: 'Punta Arena', ciudad: 'Querétaro', categorias: [], envioGratisDesde: 1250 }; }
+    await cargarBebidas();
     try { await cargarCatalogo(); } catch (e) { PRODUCTOS = []; }
     initComun();
     actualizarContador(); renderCarrito();

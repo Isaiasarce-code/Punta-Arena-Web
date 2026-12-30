@@ -1,0 +1,84 @@
+{
+  "nota": "Bebidas de autor sin alcohol de Punta Arena. Nombres y descripciones tomados de la presentación de la marca; los ingredientes son solo una referencia parcial (las recetas completas no se publican). Sin fotos ni precios todavía: próximamente.",
+  "refrescantes": [
+    {
+      "id": "atardecer-carmesi",
+      "nombre": "Atardecer carmesí",
+      "emoji": "🍇",
+      "color": "#8e2f55",
+      "descripcion": "Refrescante mezcla de uva, granadina y un toque cítrico que equilibra dulzura y frescura en cada sorbo.",
+      "ingredientes": "Uva, granadina y un toque cítrico."
+    },
+    {
+      "id": "pasion-tropical",
+      "nombre": "Pasión tropical",
+      "emoji": "🌺",
+      "color": "#e0822a",
+      "descripcion": "Exótica combinación de piña y maracuyá con un ligero toque de jengibre, vibrante y tropical.",
+      "ingredientes": "Piña, maracuyá y un ligero toque de jengibre."
+    },
+    {
+      "id": "mojito",
+      "nombre": "Mojito",
+      "emoji": "🌿",
+      "color": "#2f8f63",
+      "descripcion": "Clásico refrescante con menta activada, hierbabuena y limón.",
+      "ingredientes": "Menta, hierbabuena, limón y un toque burbujeante."
+    },
+    {
+      "id": "sol-de-arena",
+      "nombre": "Sol de Arena",
+      "emoji": "🌞",
+      "color": "#cf9822",
+      "descripcion": "Suave mezcla tropical de piña y coco con un toque cremoso, refrescante y dulce.",
+      "ingredientes": "Piña, coco y un toque cremoso."
+    },
+    {
+      "id": "brisa-verde",
+      "nombre": "Brisa verde",
+      "emoji": "🥒",
+      "color": "#4a9a5c",
+      "descripcion": "Refrescante mezcla de pepino, albahaca y limón con un toque burbujeante.",
+      "ingredientes": "Pepino, albahaca, limón y un toque burbujeante."
+    },
+    {
+      "id": "coral-de-moras",
+      "nombre": "Coral de moras",
+      "emoji": "🫐",
+      "color": "#7a3f8f",
+      "descripcion": "Infusión de moras y fresas con notas dulces, intensa en color y antioxidantes naturales.",
+      "ingredientes": "Moras, fresas y un toque dulce."
+    },
+    {
+      "id": "ruby-lemonade",
+      "nombre": "Ruby lemonade",
+      "emoji": "🍓",
+      "color": "#d64560",
+      "descripcion": "Deliciosa mezcla de fresa y limón, ligera y refrescante.",
+      "ingredientes": "Fresa, limón y un toque ligero."
+    },
+    {
+      "id": "buena-mar",
+      "nombre": "Buena mar (fruta de temporada)",
+      "emoji": "🌊",
+      "color": "#1f8ba3",
+      "descripcion": "Una mezcla especial inspirada en la estación.",
+      "ingredientes": "Fruta de temporada."
+    }
+  ],
+  "relajantes": [
+    "Pasión tropical",
+    "Sol de Arena",
+    "Atardecer carmesí",
+    "Marea de grana",
+    "Brisa verde",
+    "Ruby lemonade"
+  ],
+  "combos": [
+    "2 Bebidas",
+    "4 Bebidas",
+    "Bebida + garnacha",
+    "Moras en garnachas",
+    "Cítricos garnacheros"
+  ]
+}

@@ -8,7 +8,7 @@ POS (SQLite, fuente de verdad)  →  Google Sheets (hoja pública de solo lectur
 ```
 - Cada vez que guardas un producto, precio, oferta, foto o descripción en el **POS → Inventario** (o pulsas **Tienda web → Publicar catálogo ahora**), el POS escribe todo el catálogo en la pestaña `Catalogo` de la hoja **Punta Arena — Catálogo Web**.
 - Esta página lee esa hoja en vivo (`data/config.json` → `sheetCsvUrl`) y muestra **los mismos precios** del POS, incluidas las ofertas activas del día.
-- Si la hoja no está disponible (sin internet oGoogle caído), usa el respaldo local `data/catalogo.json` (generado con `punto-de-venta/scripts/exportar_catalogo_web.py`).
+- Si la hoja no está disponible (sin internet o Google caído), usa el respaldo local `data/catalogo.json` (generado con `punto-de-venta/scripts/exportar_catalogo_web.py`).
 
 ## Funciones
 - Portada con barra de anuncio de envío gratis, hero, colecciones, favoritos, carne seca, bebidas (próximamente), frutas, promociones y comunidad.
