@@ -1,0 +1,17 @@
+{
+  "marca": "Punta Arena",
+  "lema": "Bebidas & Garnituras",
+  "descripcionCorta": "Fruta deshidratada, carne seca y bebidas de autor sin alcohol. Hecho en casa.",
+  "whatsapp": "",
+  "whatsappNota": "El WhatsApp del negocio estará activo muy pronto. Mientras tanto, copia tu pedido y envíanoslo por Instagram o correo.",
+  "instagram": "",
+  "facebook": "",
+  "email": "isaiasarce321@gmail.com",
+  "direccion": "CDMX · Dirección del local por confirmar",
+  "horario": "Horario de atención por confirmar",
+  "envioGratisDesde": 1250,
+  "envioTexto": "Envío gratis en CDMX en compras mayores a $1,250",
+  "sheetCsvUrl": "https://docs.google.com/spreadsheets/d/1um-CRlbGO_XmuFBxXWMP1aVNh8wLMrqHt563f7tHQJk/export?format=csv&gid=1288810907",
+  "moneda": "MXN",
+  "categorias": ["Frutas deshidratadas", "Carne seca", "Bebidas sin alcohol"]
+}
